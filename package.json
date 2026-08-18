@@ -1,0 +1,9 @@
+{
+  "name": "polska-grzecznosc-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interaktywny quiz o polskiej grzeczności językowej ze wspólną tablicą wyników.",
+  "engines": {
+    "node": ">=18"
+  }
+}
