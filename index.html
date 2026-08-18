@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polska grzeczność językowa — quiz</title>
+  <meta name="description" content="Interaktywny quiz o polskiej grzeczności językowej. Sprawdź, jak Twoje zachowanie w gościach pasuje do polskiej etykiety, i porównaj wynik z innymi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- EKRAN STARTOWY -->
+    <section id="screen-start" class="screen active">
+      <header class="hero">
+        <p class="kicker">Quiz językowy</p>
+        <h1>Polska grzeczność językowa</h1>
+        <p class="lead">
+          Koleżanka z Polski zaprosiła Cię do swojego domu. Jak się zachowasz?
+          W każdym pytaniu wybierz odpowiedź, którą uważasz za właściwą.
+          Na koniec zobaczysz swój wynik i wspólną tablicę wyników.
+        </p>
+      </header>
+
+      <form id="name-form" class="card start-card" autocomplete="off">
+        <label for="player-name">Twoje imię</label>
+        <input id="player-name" name="player-name" type="text" maxlength="40"
+               placeholder="np. Anna" required inputmode="text" />
+        <p id="name-error" class="field-error" hidden>Wpisz swoje imię, aby zacząć.</p>
+        <button type="submit" class="btn btn-primary btn-block">Zacznij quiz</button>
+        <p class="muted small">15 krótkich pytań • około 3 minuty</p>
+      </form>
+
+      <div class="card board-preview">
+        <div class="board-head">
+          <h2>Tablica wyników</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="refresh-board-start">Odśwież</button>
+        </div>
+        <div id="board-start" class="board" aria-live="polite">
+          <p class="muted small">Wczytuję wyniki…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EKRAN PYTAŃ -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-top">
+        <div class="progress">
+          <div class="progress-bar"><span id="progress-fill"></span></div>
+          <p class="progress-label"><span id="q-index">1</span> / <span id="q-total">15</span></p>
+        </div>
+        <p class="player-tag">Gracz: <strong id="player-tag-name"></strong></p>
+      </div>
+
+      <div class="card question-card">
+        <p class="q-category" id="q-category"></p>
+        <h2 class="q-prompt">Co robisz?</h2>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-ghost" id="btn-back">Wstecz</button>
+      </div>
+    </section>
+
+    <!-- EKRAN WYNIKU -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card">
+        <p class="kicker" id="result-name-kicker"></p>
+        <div class="score-ring" id="score-ring">
+          <div class="score-inner">
+            <span class="score-num" id="score-num">0</span>
+            <span class="score-den">/ 15</span>
+          </div>
+        </div>
+        <h2 id="result-headline">Twój wynik</h2>
+        <p class="lead" id="result-message"></p>
+
+        <div class="note">
+          <p><strong>Tu nie ma dobrych i złych odpowiedzi.</strong> 😊 To, jak się zachowujemy w gościach,
+          zależy od wielu rzeczy: jak dobrze się znamy, w jakim jesteśmy wieku, jaka to okazja i tak dalej.
+          Ten quiz pokazuje tylko, co w Polsce zwykle uznajemy za grzeczne i miłe, a co bywa odbierane inaczej.
+          Zwykle nie wypada się spóźniać, używać telefonu podczas rozmowy ani chodzić po cudzym domu bez pytania.
+          Porozmawiaj o odpowiedziach ze swoim nauczycielem i opowiedz, jak to wygląda w Twoim kraju.</p>
+        </div>
+
+        <div id="save-status" class="save-status" aria-live="polite"></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-show-board">Zobacz tablicę wyników</button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">Zagraj jeszcze raz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EKRAN TABLICY -->
+    <section id="screen-board" class="screen">
+      <div class="card">
+        <div class="board-head">
+          <h2>Tablica wyników</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="refresh-board">Odśwież</button>
+        </div>
+        <p class="muted small">Ranking pokazuje, jak odpowiedzi graczy pokrywają się z polską etykietą. Im wyżej, tym bliżej „co wypada”.</p>
+        <div id="board-full" class="board" aria-live="polite">
+          <p class="muted small">Wczytuję wyniki…</p>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-play-again">Zagraj jeszcze raz</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <p class="muted small">Quiz na podstawie materiału „Polska grzeczność językowa”. Miłej nauki!</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
